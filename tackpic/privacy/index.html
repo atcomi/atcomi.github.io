@@ -50,12 +50,17 @@
 <h2>Your account</h2>
 <p><strong>Sign in with Apple is the only way in.</strong> Apple tells Tackpic an identifier for you and an email address, which is a private relay address unless you chose to share your own. Tackpic keeps that, the handle you choose, and a profile photo if you set one.</p>
 <p>Your profile photo is kept twice on your phone: the small square that other people see, and the picture you cut it from, so you can re-frame it later. <strong>Only the small square is uploaded.</strong> The original and its framing stay on the device.</p>
-<p>If you allow notifications, a push token for this device is kept so the server can tell you when somebody likes one of your photographs.</p>
+<p>If you allow notifications, a push token for this device is kept so the server can tell you when somebody likes one of your photographs, comments, follows you, or when someone you follow publishes a photograph. Whether you want that last one is kept with the token, and you can turn it off in <em>Settings → Notifications → People you follow</em>.</p>
 
 <h2>Likes, reports and blocks</h2>
 <p>A like is one row saying that an account liked a photograph. While a photograph is public, anyone who can see it can see how many likes it has and <strong>which accounts gave them</strong>, except accounts that have blocked each other. When the photograph expires, the total and the list of who liked it are kept, and only its author can see them. If you delete your account, your name leaves those lists.</p>
 <p>If you report a photograph, it disappears from your feed at once, and the report, <strong>with the photograph itself</strong>, is relayed to the operator through Telegram so it can be acted on quickly. Three reports from three accounts take a photograph down on their own.</p>
-<p>If you block someone, neither of you sees the other's photographs or comments anywhere in the app. Blocking is recorded on the server because it has to be enforced there.</p>
+<p>If you block someone, neither of you sees the other's photographs or comments anywhere in the app, and any follow between you ends in both directions. Blocking is recorded on the server because it has to be enforced there.</p>
+
+<h2>Following</h2>
+<p>A follow is one row saying that an account follows another. Anyone can follow any account, and <strong>the lists are public</strong>: anyone signed in can see how many people follow an account and who they are, and whom an account follows, except accounts that have blocked each other.</p>
+<p>When you follow someone, they are notified once. When someone you follow publishes a photograph, you are notified, unless you turn that off. Following someone does not show you anything that is not already public: their photographs are in the feed and on the map for their 24 hours either way.</p>
+<p>You can stop following anyone at any time. Deleting your account removes your follows and your followers.</p>
 
 <h2>Comments</h2>
 <p>A comment is published under a photograph, with your handle, for as long as the photograph is. <strong>Anyone who can see the photograph can read it.</strong></p>
@@ -107,7 +112,7 @@
   <li><strong>A notification</strong> lasts the same day the photograph does.</li>
   <li><strong>Deleting a photograph yourself</strong> removes it from your record and from the server at once.</li>
   <li><strong>A comment</strong> leaves the feed with its photograph. The photographer's copy is deleted from the server after seven days.</li>
-  <li><strong>Deleting your account</strong>, in Settings, empties your files from storage first, then removes your account and everything attached to it: your handle, your published photographs, your comments, your likes, your blocks and your push tokens. A photographer's seven-day copy of a comment you wrote keeps your handle until it expires. It cannot be undone.</li>
+  <li><strong>Deleting your account</strong>, in Settings, empties your files from storage first, then removes your account and everything attached to it: your handle, your published photographs, your comments, your likes, your follows and followers, your blocks and your push tokens. A photographer's seven-day copy of a comment you wrote keeps your handle until it expires. It cannot be undone.</li>
   <li><strong>Your own copies in iCloud</strong> are yours. Turning iCloud off in Settings removes them from iCloud and keeps them on the phone. Deleting the app leaves them in iCloud until you remove them in iPhone Settings → your name → iCloud → Manage Storage.</li>
 </ul>
 
