@@ -87,5 +87,39 @@
   <p class="foot"><span>atcomi</span><a href="mailto:hello@atcomi.com">hello@atcomi.com</a></p>
 </section>
 
+<script>
+// Parallax: as a page moves past, its phone drifts slower than its words,
+// and the title sinks and fades while the cover scrolls away.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cover = document.querySelector('.cover-title');
+  var works = [].map.call(document.querySelectorAll('.work'), function (el) {
+    return { el: el, phone: el.querySelector('.held'), text: el.querySelector('.caption') };
+  });
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var h = innerHeight;
+    var y = scrollY;
+    if (y < h) {
+      cover.style.transform = 'translate3d(0,' + (y * 0.45) + 'px,0)';
+      cover.style.opacity = String(1 - y / h * 1.2);
+    }
+    works.forEach(function (w) {
+      var t = w.el.getBoundingClientRect().top / h; // 1 below, 0 in place, -1 above
+      if (t > 1.2 || t < -1.2) return;
+      w.phone.style.transform = 'translate3d(0,' + (t * 22) + 'vh,0)';
+      w.text.style.transform = 'translate3d(0,' + (t * -8) + 'vh,0)';
+      w.text.style.opacity = String(1 - Math.abs(t) * 1.1);
+    });
+  }
+  addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+})();
+</script>
+
 </body>
 </html>
