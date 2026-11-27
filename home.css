@@ -338,6 +338,7 @@ a { color: inherit; text-decoration: none; }
   }
   .caption h2 { font-size: 2rem; margin-bottom: 0.5rem; }
   .caption p { margin-bottom: 0.8rem; }
+  .caption p:not(.meta):not(.links) { font-size: 13px; max-width: 30ch; text-wrap: balance; }
   .links.langs { display: none; }
   .held {
     grid-column: 1;
@@ -347,12 +348,13 @@ a { color: inherit; text-decoration: none; }
     width: auto;
     /* phone height: as tall as the width allows, but never so tall that it
        runs into the arrow on a short screen (Safari's bars take height) */
-    --ph: min(118vw, calc(100svh - 21rem));
+    --ph: min(126vw, calc(100svh - 19.5rem));
     height: calc(var(--ph) * 2.1026);
     width: calc(var(--ph) * 1.5897);
     max-width: none;
     max-height: none;
     margin: calc(var(--ph) * -0.5513) calc(var(--ph) * -0.5641);
+    translate: 0 -1.2rem; /* a little higher than centre; separate from the parallax transform */
   }
   .index { padding: 4.5rem 1rem 2.5rem; }
   .index li > a, .index li.soon {
