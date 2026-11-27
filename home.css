@@ -314,6 +314,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .foot a:hover { color: var(--ink); }
+.foot a { text-transform: none; letter-spacing: 0.04em; }
+.foot .legal { text-transform: none; letter-spacing: 0.04em; } /* the legal name as registered: lowercase */
 
 /* Phone: caption on top, hand underneath */
 
