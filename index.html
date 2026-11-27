@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/calomi-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/tackpic-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/phone-shadow.png?v=1">
-<link rel="stylesheet" href="home.css?v=11">
+<link rel="stylesheet" href="home.css?v=13">
 </head>
 <body>
 
@@ -134,6 +134,9 @@
 (function () {
   // Off on touch screens: Safari scrolls on its own thread, and moving layers
   // from scroll events there lags a frame behind and shakes.
+  // Browsers that can tie animation to scrolling do it in CSS (home.css);
+  // this script is only the fallback for the ones that cannot.
+  if (CSS.supports('animation-timeline: view()')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
   var cover = document.querySelector('.cover-title');
   var works = [].map.call(document.querySelectorAll('.work'), function (el) {
