@@ -74,6 +74,7 @@ a { color: inherit; text-decoration: none; }
   z-index: 10;
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   padding: 1.6rem 2rem;
   font-size: 11px;
   letter-spacing: 0.24em;
@@ -84,7 +85,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .top a { pointer-events: auto; }
-.mark { font-weight: 600; text-transform: none; letter-spacing: 0.06em; font-size: 13px; } /* atcomi, as the legal name is written */
+.mark { font-weight: 600; text-transform: none; letter-spacing: -0.01em; font-size: 17px; } /* atcomi, as the legal name is written */
 .top a:not(.mark) { opacity: 0.6; }
 .top a:hover { opacity: 1; }
 
