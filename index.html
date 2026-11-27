@@ -99,14 +99,14 @@
 </div>
 
 <script>
-// The arrows glide to the next page instead of jumping: 1.4 s, easing in and out.
+// Every in-page link (arrows, the list, the mark) glides instead of jumping: 1.4 s, easing in and out.
 // Snapping is paused during the glide, or it would fight every step.
 (function () {
   var root = document.getElementById('scroller');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = matchMedia('(hover: none)').matches; // iPhone: let Safari scroll natively
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  document.querySelectorAll('a.next').forEach(function (a) {
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var target = document.querySelector(a.getAttribute('href'));
       if (!target || reduce) return;
