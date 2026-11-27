@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>atcomi</title>
-<meta name="description" content="atcomi studio. All creations: Calomi and Tackpic, apps for iPhone.">
+<meta name="description" content="atcomi studio. All the creations of my imagination: Calomi and Tackpic, apps for iPhone.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/tackpic-icon.png">
 <link rel="stylesheet" href="home.css">
@@ -32,44 +32,26 @@
 </svg>
 
 <header class="top">
-  <span class="mark">ATCOMI</span>
+  <a class="mark" href="#top">ATCOMI</a>
   <a href="mailto:hello@atcomi.com">Contact</a>
 </header>
 
-<section class="cover">
+<section class="page cover" id="top">
   <span class="run run-left">atcomi / studio</span>
   <span class="run run-right">Page 01</span>
   <div class="cover-title">
     <h1>atcomi studio</h1>
     <p class="motto"><b>A</b>ll <b>T</b>he <b>C</b>reations <b>O</b>f <b>M</b>y <b>I</b>magination</p>
   </div>
+  <a class="next" href="#calomi" aria-label="Next page">↓</a>
 </section>
 
-<section class="index" aria-labelledby="all">
-  <h2 id="all">All Creations</h2>
-  <ol>
-    <li><a href="#calomi"><span class="no">001</span><span class="name">Calomi</span><span class="kind">App</span><span class="year">2026</span></a></li>
-    <li><a href="#tackpic"><span class="no">002</span><span class="name">Tackpic</span><span class="kind">App</span><span class="year">2026</span></a></li>
-    <li class="soon"><span class="no">003</span><span class="name">XXXX</span><span class="kind">Object</span><span class="year">2026</span></li>
-    <li class="soon"><span class="no">004</span><span class="name">XXXX</span><span class="kind">Toy</span><span class="year">2027</span></li>
-    <li class="soon"><span class="no">005</span><span class="name">XXXX</span><span class="kind">Exp.</span><span class="year">2027</span></li>
-  </ol>
-</section>
-
-<article class="work" id="calomi">
+<article class="page work" id="calomi">
   <span class="run run-left">atcomi / 001</span>
-  <span class="run run-right">Calomi / App / 2026</span>
-  <figure class="plate">
-    <svg class="held" viewBox="0 20 400 740" role="img" aria-label="A hand holding an iPhone showing Calomi">
-      <use href="#hand-back"/>
-      <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
-      <image href="assets/calomi-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
-      <use href="#hand-front"/>
-    </svg>
-  </figure>
+  <span class="run run-right">Page 02</span>
   <div class="caption">
-    <h3>Calomi</h3>
     <p class="meta">001 · App · 2026</p>
+    <h2>Calomi</h2>
     <p>A calorie and activity diary that keeps your records on your own device.</p>
     <p class="links">
       <a href="https://apps.apple.com/app/id6804545702">App Store</a>
@@ -83,22 +65,20 @@
       <a href="calomi/privacy/ja/">プライバシーポリシー</a>
     </p>
   </div>
+  <svg class="held" viewBox="0 20 400 740" role="img" aria-label="A hand holding an iPhone showing Calomi">
+    <use href="#hand-back"/>
+    <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
+    <image href="assets/calomi-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+    <use href="#hand-front"/>
+  </svg>
 </article>
 
-<article class="work" id="tackpic">
+<article class="page work" id="tackpic">
   <span class="run run-left">atcomi / 002</span>
-  <span class="run run-right">Tackpic / App / 2026</span>
-  <figure class="plate">
-    <svg class="held" viewBox="0 20 400 740" role="img" aria-label="A hand holding an iPhone showing Tackpic">
-      <use href="#hand-back" transform="translate(400 0) scale(-1 1)"/>
-      <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
-      <image href="assets/tackpic-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
-      <use href="#hand-front" transform="translate(400 0) scale(-1 1)"/>
-    </svg>
-  </figure>
+  <span class="run run-right">Page 03</span>
   <div class="caption">
-    <h3>Tackpic</h3>
     <p class="meta">002 · App · 2026</p>
+    <h2>Tackpic</h2>
     <p>A map of photographs. Pin a moment where it happened; it is live for 24 hours.</p>
     <p class="links">
       <a href="https://apps.apple.com/app/id6824111454">App Store</a>
@@ -107,12 +87,25 @@
       <a href="tackpic/terms/">Terms</a>
     </p>
   </div>
+  <svg class="held" viewBox="0 20 400 740" role="img" aria-label="A hand holding an iPhone showing Tackpic">
+    <use href="#hand-back" transform="translate(400 0) scale(-1 1)"/>
+    <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
+    <image href="assets/tackpic-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+    <use href="#hand-front" transform="translate(400 0) scale(-1 1)"/>
+  </svg>
 </article>
 
-<footer class="foot">
-  <span>atcomi</span>
-  <a href="mailto:hello@atcomi.com">hello@atcomi.com</a>
-</footer>
+<section class="index" aria-labelledby="all">
+  <h2 id="all">All Creations</h2>
+  <ol>
+    <li><a href="#calomi"><span class="no">001</span><span class="name">Calomi</span><span class="kind">App</span><span class="year">2026</span></a></li>
+    <li><a href="#tackpic"><span class="no">002</span><span class="name">Tackpic</span><span class="kind">App</span><span class="year">2026</span></a></li>
+    <li class="soon"><span class="no">003</span><span class="name">XXXX</span><span class="kind">Object</span><span class="year">2026</span></li>
+    <li class="soon"><span class="no">004</span><span class="name">XXXX</span><span class="kind">Toy</span><span class="year">2027</span></li>
+    <li class="soon"><span class="no">005</span><span class="name">XXXX</span><span class="kind">Exp.</span><span class="year">2027</span></li>
+  </ol>
+  <p class="foot"><span>atcomi</span><a href="mailto:hello@atcomi.com">hello@atcomi.com</a></p>
+</section>
 
 </body>
 </html>
