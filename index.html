@@ -13,6 +13,13 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <linearGradient id="cast-fade" gradientUnits="userSpaceOnUse" x1="250" y1="200" x2="380" y2="300">
+      <stop offset="0" stop-color="#000" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cast-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
     <clipPath id="screen-clip">
       <rect x="116" y="46" width="168" height="378" rx="25"/>
     </clipPath>
@@ -54,6 +61,7 @@
     </p>
   </div>
   <svg class="held" viewBox="104 34 192 402" role="img" aria-label="An iPhone showing Calomi">
+    <polygon class="cast" points="262,40 362,115 362,505 182,505 110,430 290,430 290,68" fill="url(#cast-fade)" filter="url(#cast-blur)"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
     <image href="assets/calomi-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
@@ -74,6 +82,7 @@
     </p>
   </div>
   <svg class="held" viewBox="104 34 192 402" role="img" aria-label="An iPhone showing Tackpic">
+    <polygon class="cast" points="262,40 362,115 362,505 182,505 110,430 290,430 290,68" fill="url(#cast-fade)" filter="url(#cast-blur)"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
     <image href="assets/tackpic-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>

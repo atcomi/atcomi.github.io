@@ -170,7 +170,7 @@ a { color: inherit; text-decoration: none; }
   height: 62vh;
   width: auto;
   max-width: 70vw;
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.18));
+  overflow: visible;
 }
 
 .skin { fill: var(--skin); }
