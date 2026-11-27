@@ -4,64 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>atcomi</title>
-<meta name="description" content="atcomi makes apps for iPhone: Tackpic and Calomi.">
+<meta name="description" content="atcomi studio. All creations: Calomi and Tackpic, apps for iPhone.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/tackpic-icon.png">
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hand-back" viewBox="0 0 400 760">
+      <path class="skin" d="M168 760 L170 598 C142 578 118 540 115 482 L113 300 L298 236 L301 468 C300 530 280 574 254 598 L256 760 Z"/>
+      <path class="skin-shade" d="M170 598 C196 612 230 612 254 598 L255 618 C230 630 196 630 170 618 Z"/>
+      <path class="sleeve" d="M158 656 C192 666 232 666 268 656 L280 760 L146 760 Z"/>
+    </symbol>
+    <symbol id="hand-front" viewBox="0 0 400 760">
+      <rect class="skin finger" x="281" y="244" width="27" height="29" rx="13"/>
+      <rect class="skin finger" x="281" y="276" width="28" height="29" rx="13"/>
+      <rect class="skin finger" x="281" y="308" width="27" height="29" rx="13"/>
+      <rect class="skin finger" x="282" y="340" width="24" height="27" rx="12"/>
+      <path class="skin thumb" d="M101 498 C97 440 102 384 111 342 C115 325 134 325 135 341 C133 384 129 440 128 494 C127 512 103 514 101 498 Z"/>
+    </symbol>
+    <clipPath id="screen-clip">
+      <rect x="116" y="46" width="168" height="378" rx="25"/>
+    </clipPath>
+  </defs>
+</svg>
+
 <header class="top">
-  <a class="mark" href="./">atcomi</a>
-  <a class="contact-link" href="mailto:hello@atcomi.com">Contact</a>
+  <span class="mark">ATCOMI</span>
+  <a href="mailto:hello@atcomi.com">Contact</a>
 </header>
 
-<main>
-
-<section class="hero">
-  <h1>atcomi</h1>
-  <p>Apps for iPhone.</p>
+<section class="cover">
+  <span class="run run-left">atcomi / studio</span>
+  <span class="run run-right">Page 01</span>
+  <div class="cover-title">
+    <h1>atcomi studio</h1>
+    <p class="motto"><b>A</b>ll <b>T</b>he <b>C</b>reations <b>O</b>f <b>M</b>y <b>I</b>magination</p>
+  </div>
 </section>
 
-<section class="apps">
-
-  <article class="app app-tackpic">
-    <img class="icon" src="assets/tackpic-icon.png" width="160" height="160" alt="Tackpic app icon">
-    <div class="body">
-      <h2>Tackpic</h2>
-      <p class="tag">A map of photographs.</p>
-      <p>Pin a moment where it happened; it is live for 24 hours.</p>
-      <a class="store" href="https://apps.apple.com/app/id6824111454">View on the App Store</a>
-      <nav class="links" aria-label="Tackpic pages">
-        <a href="tackpic/support/">Support</a>
-        <a href="tackpic/privacy/">Privacy Policy</a>
-        <a href="tackpic/terms/">Terms of Service</a>
-      </nav>
-    </div>
-  </article>
-
-  <article class="app app-calomi">
-    <img class="icon" src="assets/calomi-icon.png" width="160" height="160" alt="Calomi app icon">
-    <div class="body">
-      <h2>Calomi</h2>
-      <p class="tag">A calorie and activity diary that keeps your records on your own device.</p>
-      <a class="store" href="https://apps.apple.com/app/id6804545702">View on the App Store</a>
-      <nav class="links" aria-label="Calomi pages">
-        <a href="calomi/support/">Support</a>
-        <a href="calomi/privacy/">Privacy Policy</a>
-      </nav>
-      <nav class="links langs" aria-label="Calomi pages in other languages">
-        <a href="calomi/support/ko/">지원</a>
-        <a href="calomi/privacy/ko/">개인정보 처리방침</a>
-        <a href="calomi/support/ja/">サポート</a>
-        <a href="calomi/privacy/ja/">プライバシーポリシー</a>
-      </nav>
-    </div>
-  </article>
-
+<section class="index" aria-labelledby="all">
+  <h2 id="all">All Creations</h2>
+  <ol>
+    <li><a href="#calomi"><span class="no">001</span><span class="name">Calomi</span><span class="kind">App</span><span class="year">2026</span></a></li>
+    <li><a href="#tackpic"><span class="no">002</span><span class="name">Tackpic</span><span class="kind">App</span><span class="year">2026</span></a></li>
+    <li class="soon"><span class="no">003</span><span class="name">XXXX</span><span class="kind">Object</span><span class="year">2026</span></li>
+    <li class="soon"><span class="no">004</span><span class="name">XXXX</span><span class="kind">Toy</span><span class="year">2027</span></li>
+    <li class="soon"><span class="no">005</span><span class="name">XXXX</span><span class="kind">Exp.</span><span class="year">2027</span></li>
+  </ol>
 </section>
 
-</main>
+<article class="work" id="calomi">
+  <span class="run run-left">atcomi / 001</span>
+  <span class="run run-right">Calomi / App / 2026</span>
+  <figure class="plate">
+    <svg class="held" viewBox="0 20 400 740" role="img" aria-label="A hand holding an iPhone showing Calomi">
+      <use href="#hand-back"/>
+      <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
+      <image href="assets/calomi-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+      <use href="#hand-front"/>
+    </svg>
+  </figure>
+  <div class="caption">
+    <h3>Calomi</h3>
+    <p class="meta">001 · App · 2026</p>
+    <p>A calorie and activity diary that keeps your records on your own device.</p>
+    <p class="links">
+      <a href="https://apps.apple.com/app/id6804545702">App Store</a>
+      <a href="calomi/support/">Support</a>
+      <a href="calomi/privacy/">Privacy</a>
+    </p>
+    <p class="links langs">
+      <a href="calomi/support/ko/">지원</a>
+      <a href="calomi/privacy/ko/">개인정보 처리방침</a>
+      <a href="calomi/support/ja/">サポート</a>
+      <a href="calomi/privacy/ja/">プライバシーポリシー</a>
+    </p>
+  </div>
+</article>
+
+<article class="work" id="tackpic">
+  <span class="run run-left">atcomi / 002</span>
+  <span class="run run-right">Tackpic / App / 2026</span>
+  <figure class="plate">
+    <svg class="held" viewBox="0 20 400 740" role="img" aria-label="A hand holding an iPhone showing Tackpic">
+      <use href="#hand-back" transform="translate(400 0) scale(-1 1)"/>
+      <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
+      <image href="assets/tackpic-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+      <use href="#hand-front" transform="translate(400 0) scale(-1 1)"/>
+    </svg>
+  </figure>
+  <div class="caption">
+    <h3>Tackpic</h3>
+    <p class="meta">002 · App · 2026</p>
+    <p>A map of photographs. Pin a moment where it happened; it is live for 24 hours.</p>
+    <p class="links">
+      <a href="https://apps.apple.com/app/id6824111454">App Store</a>
+      <a href="tackpic/support/">Support</a>
+      <a href="tackpic/privacy/">Privacy</a>
+      <a href="tackpic/terms/">Terms</a>
+    </p>
+  </div>
+</article>
 
 <footer class="foot">
   <span>atcomi</span>
