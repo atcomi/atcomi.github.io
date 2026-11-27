@@ -14,7 +14,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="cast-blur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7"/>
+      <feGaussianBlur stdDeviation="11"/>
     </filter>
     <filter id="contact-blur" x="-10%" y="-10%" width="120%" height="120%">
       <feGaussianBlur stdDeviation="2.5"/>
@@ -200,12 +200,15 @@
     } else {
       vx = 0; vy = 40; alpha = 0.014;
     }
+    var K = 120; // one copy per ~1.5 units of length, so no bands show
     document.querySelectorAll('.cast').forEach(function (g) {
-      var uses = g.querySelectorAll('use'), k = uses.length;
+      var uses = g.querySelectorAll('use');
+      while (uses.length < K) { g.appendChild(uses[0].cloneNode()); uses = g.querySelectorAll('use'); }
+      var k = uses.length, scale = 40 / k;
       uses.forEach(function (u, i) {
         var f = (i + 1) / k;
         u.setAttribute('transform', 'translate(' + (vx * f).toFixed(2) + ' ' + (vy * f).toFixed(2) + ')');
-        u.style.opacity = (alpha * Math.pow(1 - f + 1 / k, 1.5)).toFixed(4); // near copies dark, far ones nearly clear
+        u.style.opacity = (alpha * scale * Math.pow(1 - f + 1 / k, 1.5)).toFixed(5); // near copies dark, far ones nearly clear
       });
     });
   }
