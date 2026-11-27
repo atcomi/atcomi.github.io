@@ -213,6 +213,34 @@
   place();
 })();
 
+// The arrows glide to the next page instead of jumping: 1.4 s, easing in and out.
+// Snapping is paused during the glide, or it would fight every step.
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  document.querySelectorAll('a.next').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target || reduce) return;
+      e.preventDefault();
+      var from = scrollY;
+      var to = Math.min(target.getBoundingClientRect().top + scrollY, root.scrollHeight - innerHeight);
+      var dur = 1400, start = null;
+      root.style.scrollSnapType = 'none';
+      root.style.scrollBehavior = 'auto';
+      function step(now) {
+        if (start === null) start = now;
+        var t = Math.min((now - start) / dur, 1);
+        scrollTo(0, from + (to - from) * ease(t));
+        if (t < 1) requestAnimationFrame(step);
+        else { root.style.scrollSnapType = ''; root.style.scrollBehavior = ''; }
+      }
+      requestAnimationFrame(step);
+    });
+  });
+})();
+
 // Parallax: as a page moves past, its phone drifts slower than its words,
 // and the title sinks and fades while the cover scrolls away.
 (function () {
