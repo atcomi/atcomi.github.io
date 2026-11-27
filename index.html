@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/calomi-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/tackpic-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/phone-shadow.png?v=1">
-<link rel="stylesheet" href="home.css?v=25">
+<link rel="stylesheet" href="home.css?v=26">
 </head>
 <body>
 
@@ -136,8 +136,8 @@
   // from scroll events there lags a frame behind and shakes.
   // Browsers that can tie animation to scrolling do it in CSS (home.css);
   // this script is only the fallback for the ones that cannot.
-  if (CSS.supports('animation-timeline: view()')) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
+  if (CSS.supports('animation-timeline: view()') && matchMedia('(hover: none)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var cover = document.querySelector('.cover-title');
   var works = [].map.call(document.querySelectorAll('.work'), function (el) {
     return { el: el, phone: el.querySelector('.held'), text: el.querySelector('.caption') };
@@ -163,8 +163,17 @@
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
   }, { passive: true });
   addEventListener('resize', frame);
+  addEventListener('pageshow', frame); // back button: Safari restores the old page as it was
   frame();
 })();
+
+// Back/forward cache: re-read the scroll position for the CSS animations.
+addEventListener('pageshow', function (e) {
+  if (!e.persisted) return;
+  var r = document.documentElement;
+  r.classList.add('sda-reset');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { r.classList.remove('sda-reset'); }); });
+});
 </script>
 
 </body>

@@ -374,8 +374,11 @@ a { color: inherit; text-decoration: none; }
  * amounts as the script fallback: the phone drifts 22vh, the words 8vh the
  * other way and fade in as their page arrives, the title sinks as the cover
  * leaves. Words of a page that is leaving stay visible. */
+/* Touch phones only: Mac Safari computes these timelines wrongly (the cover
+ * reads as already scrolled away at the top of the page), so computers keep
+ * the script parallax, which reads the real scroll position. */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: none) {
     /* each page publishes its own position; its phone and words follow the
        page, not themselves */
     .work { view-timeline: --page block; }
@@ -416,3 +419,7 @@ a { color: inherit; text-decoration: none; }
   from { transform: none; }
   to   { transform: translate3d(0, 45vh, 0); }
 }
+
+/* Restarted for one frame when Safari restores the page from its back/forward
+ * cache, so the scroll-linked animations re-read where the page is. */
+.sda-reset .held, .sda-reset .caption, .sda-reset .cover-title { animation: none !important; }
