@@ -115,18 +115,19 @@ a { color: inherit; text-decoration: none; }
 
 .cover h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 8vw, 6.5rem);
-  letter-spacing: -0.015em;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 7vw, 5.6rem);
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
 .motto {
-  margin: 1.4rem 0 0;
-  font-family: var(--serif);
-  font-size: clamp(14px, 1.6vw, 18px);
-  letter-spacing: 0.02em;
+  margin: 1.2rem 0 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(13px, 1.4vw, 16px);
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 
