@@ -340,7 +340,7 @@ a { color: inherit; text-decoration: none; }
   .caption p { margin-bottom: 0.8rem; }
   .caption, #tackpic .caption { text-align: center; }
   .caption .links { justify-content: center; }
-  .caption p:not(.meta):not(.links) { font-size: 14px; max-width: none; text-wrap: balance; }
+  .caption p:not(.meta):not(.links) { font-size: 14px; max-width: 40ch; margin-left: auto; margin-right: auto; text-wrap: balance; }
   .links.langs { display: none; }
   .held {
     grid-column: 1;
