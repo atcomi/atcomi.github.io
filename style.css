@@ -92,11 +92,18 @@ a {
 a:hover { text-decoration-color: var(--fg); }
 
 .lede {
-  background: var(--card);
-  border-radius: 6px;
-  padding: 1.3rem 1.5rem;
+  /* An opening paragraph rather than a box: larger, light, between two rules,
+   * the way a lookbook sets its introduction. */
   margin: 0 0 3rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--rule);
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
 }
+
+.lede strong { font-weight: 500; }
 
 .lede p:last-child { margin-bottom: 0; }
 
