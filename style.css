@@ -34,7 +34,7 @@ body {
   padding: 5rem 1.5rem 6rem;
   background: var(--bg);
   color: var(--fg);
-  font: 15px/1.75 var(--sans);
+  font: 300 15px/1.75 var(--sans); /* Helvetica Neue Light for the body */
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
 }
