@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="assets/calomi-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/tackpic-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/phone-shadow.png?v=1">
-<link rel="stylesheet" href="home.css?v=24">
+<link rel="stylesheet" href="home.css?v=25">
 </head>
 <body>
 
@@ -149,14 +149,13 @@
     var y = scroller.scrollTop;
     if (y < h) {
       cover.style.transform = 'translate3d(0,' + (y * 0.45) + 'px,0)';
-      cover.style.opacity = String(1 - y / h * 1.2);
     }
     works.forEach(function (w) {
       var t = w.el.getBoundingClientRect().top / h; // 1 below, 0 in place, -1 above
       if (t > 1.2 || t < -1.2) return;
       w.phone.style.transform = 'translate3d(0,' + (t * 22) + 'vh,0)';
       w.text.style.transform = 'translate3d(0,' + (t * -8) + 'vh,0)';
-      w.text.style.opacity = String(1 - Math.abs(t) * 1.1);
+      w.text.style.opacity = String(t > 0 ? 1 - t * 1.1 : 1); // fade in on arrival only
     });
   }
   var scroller = document.getElementById('scroller');
