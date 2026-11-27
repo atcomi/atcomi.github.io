@@ -5,6 +5,8 @@
   --ink: #161616;
   --muted: #858580;
   --rule: #cfcfcb;
+  /* translucent, so a button's outline darkens with whatever is under it (the phone's shadow) */
+  --outline: rgba(22, 22, 22, 0.13);
   --skin: #f6f4f0;
   --skin-shade: #dedbd5;
   --sleeve: #161616;
@@ -22,6 +24,7 @@
     --ink: #ecebe7;
     --muted: #7d7d79;
     --rule: #333331;
+    --outline: rgba(255, 255, 255, 0.13);
     --skin: #d9d6d0;
     --skin-shade: #b9b5ae;
     --sleeve: #050505;
@@ -225,7 +228,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .links a {
-  border: 1px solid var(--rule);
+  border: 1px solid var(--outline);
   padding: 0.24rem 0.6rem;
   border-radius: 6px;
   font-size: 8.5px;
