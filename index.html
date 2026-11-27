@@ -4,27 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>atcomi</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="atcomi makes apps for iPhone: Tackpic and Calomi.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/tackpic-icon.png">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<main>
-<h1>atcomi</h1>
-<p class="sub">Apps for iPhone.</p>
-<h2>Tackpic</h2>
-<p>A map of photographs. Pin a moment where it happened; it is live for 24 hours.</p>
-<ul>
-  <li><a href="tackpic/support/">Support</a></li>
-  <li><a href="tackpic/privacy/">Privacy Policy</a></li>
-  <li><a href="tackpic/terms/">Terms of Service</a></li>
-</ul>
 
-<h2>Calomi</h2>
-<p>A calorie and activity diary that keeps your records on your own device.</p>
-<ul>
-  <li><a href="calomi/support/">Support</a> · <a href="calomi/support/ko/">한국어</a> · <a href="calomi/support/ja/">日本語</a></li>
-  <li><a href="calomi/privacy/">Privacy Policy</a> · <a href="calomi/privacy/ko/">한국어</a> · <a href="calomi/privacy/ja/">日本語</a></li>
-</ul>
-<footer><p><a href="mailto:hello@atcomi.com">hello@atcomi.com</a></p></footer>
+<header class="top">
+  <a class="mark" href="./">atcomi</a>
+  <a class="contact-link" href="mailto:hello@atcomi.com">Contact</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>atcomi</h1>
+  <p>Apps for iPhone.</p>
+</section>
+
+<section class="apps">
+
+  <article class="app app-tackpic">
+    <img class="icon" src="assets/tackpic-icon.png" width="160" height="160" alt="Tackpic app icon">
+    <div class="body">
+      <h2>Tackpic</h2>
+      <p class="tag">A map of photographs.</p>
+      <p>Pin a moment where it happened; it is live for 24 hours.</p>
+      <a class="store" href="https://apps.apple.com/app/id6824111454">View on the App Store</a>
+      <nav class="links" aria-label="Tackpic pages">
+        <a href="tackpic/support/">Support</a>
+        <a href="tackpic/privacy/">Privacy Policy</a>
+        <a href="tackpic/terms/">Terms of Service</a>
+      </nav>
+    </div>
+  </article>
+
+  <article class="app app-calomi">
+    <img class="icon" src="assets/calomi-icon.png" width="160" height="160" alt="Calomi app icon">
+    <div class="body">
+      <h2>Calomi</h2>
+      <p class="tag">A calorie and activity diary that keeps your records on your own device.</p>
+      <a class="store" href="https://apps.apple.com/app/id6804545702">View on the App Store</a>
+      <nav class="links" aria-label="Calomi pages">
+        <a href="calomi/support/">Support</a>
+        <a href="calomi/privacy/">Privacy Policy</a>
+      </nav>
+      <nav class="links langs" aria-label="Calomi pages in other languages">
+        <a href="calomi/support/ko/">지원</a>
+        <a href="calomi/privacy/ko/">개인정보 처리방침</a>
+        <a href="calomi/support/ja/">サポート</a>
+        <a href="calomi/privacy/ja/">プライバシーポリシー</a>
+      </nav>
+    </div>
+  </article>
+
+</section>
+
 </main>
+
+<footer class="foot">
+  <span>atcomi</span>
+  <a href="mailto:hello@atcomi.com">hello@atcomi.com</a>
+</footer>
+
 </body>
 </html>
