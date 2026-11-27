@@ -7,7 +7,7 @@
 <meta name="description" content="atcomi studio. All the creations of my imagination: Calomi and Tackpic, apps for iPhone.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/tackpic-icon.png">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=3">
 </head>
 <body>
 
@@ -105,7 +105,7 @@
     </g>
     <use class="contact" href="#phone-shape" transform="translate(2 3)" filter="url(#contact-blur)"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
-    <image href="assets/calomi-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+    <image href="assets/calomi-screen.jpg?v=3" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
 </article>
 
@@ -168,7 +168,7 @@
     </g>
     <use class="contact" href="#phone-shape" transform="translate(2 3)" filter="url(#contact-blur)"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
-    <image href="assets/tackpic-screen.jpg" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+    <image href="assets/tackpic-screen.jpg?v=3" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
 </article>
 
@@ -181,14 +181,10 @@
 </section>
 
 <script>
-// The shadow follows the sun by the reader's own clock: long to the right in
-// the morning, short and straight down at noon, long to the left in the
-// evening, faint and short at night. ?hour=8.5 previews a time.
+// A long shadow down and to the right, as if lit from the upper left.
 (function () {
-  var q = /[?&]hour=([\d.]+)/.exec(location.search);
   function place() {
-    var d = new Date();
-    var h = q ? parseFloat(q[1]) : d.getHours() + d.getMinutes() / 60;
+    var h = 8; // fixed light: the morning angle, long to the lower right
     var vx, vy, alpha;
     if (h >= 6 && h <= 18) {
       var a = Math.PI * (h - 6) / 12;          // 0 at sunrise, pi at sunset
@@ -213,7 +209,6 @@
     });
   }
   place();
-  setInterval(place, 60000);
 })();
 
 // Parallax: as a page moves past, its phone drifts slower than its words,

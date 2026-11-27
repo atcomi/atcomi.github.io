@@ -167,11 +167,11 @@ a { color: inherit; text-decoration: none; }
   grid-row: 1;
   display: block;
   align-self: center;
-  height: 130.4vh;
+  height: 143vh;
+  width: 108.1vh; /* stated, not derived: Safari sizes an inline svg's auto width differently */
   /* the drawing has room for the shadow; the layout only counts the phone */
-  margin: -34.2vh -34.5vh;
-  width: auto;
-  max-width: 100vw;
+  margin: -37.5vh -37.8vh;
+  max-width: none;
 }
 
 .skin { fill: var(--skin); }
