@@ -138,6 +138,7 @@ a { color: inherit; text-decoration: none; }
   left: 50%;
   transform: translateX(-50%);
   font-size: 14px;
+  z-index: 3;
   color: var(--muted);
   animation: nudge 2.4s ease-in-out infinite;
 }
@@ -300,6 +301,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .top { padding: 1.2rem 1rem; }
   .run { display: none; }
+  .next { bottom: 0.9rem; }
   .work {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
