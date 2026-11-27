@@ -60,12 +60,14 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.24em;
   text-transform: uppercase;
   pointer-events: none;
+  color: #fff;
+  mix-blend-mode: difference;
 }
 
 .top a { pointer-events: auto; }
 .mark { font-weight: 600; }
-.top a:not(.mark) { color: var(--muted); }
-.top a:hover { color: var(--ink); }
+.top a:not(.mark) { opacity: 0.6; }
+.top a:hover { opacity: 1; }
 
 /* One page = one screen */
 
@@ -102,7 +104,12 @@ a { color: inherit; text-decoration: none; }
 .cover {
   display: grid;
   place-items: center;
+  background: #0a0a0a;
+  color: #f2f1ed;
 }
+
+.cover .motto, .cover .run, .cover .next { color: #77766f; }
+.cover .motto b { color: #f2f1ed; }
 
 .cover-title { text-align: center; padding: 0 1rem; }
 
