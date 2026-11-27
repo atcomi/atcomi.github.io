@@ -7,19 +7,12 @@
 <meta name="description" content="atcomi studio. All the creations of my imagination: Calomi and Tackpic, apps for iPhone.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/tackpic-icon.png">
-<link rel="stylesheet" href="home.css?v=7">
+<link rel="stylesheet" href="home.css?v=10">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <filter id="cast-blur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="11"/>
-    </filter>
-    <filter id="contact-blur" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="2.5"/>
-    </filter>
-    <rect id="phone-shape" x="110" y="40" width="180" height="390" rx="30"/>
     <clipPath id="screen-clip">
       <rect x="116" y="46" width="168" height="378" rx="25"/>
     </clipPath>
@@ -30,6 +23,8 @@
   <a class="mark" href="#top">ATCOMI</a>
   <a href="mailto:hello@atcomi.com">Contact</a>
 </header>
+
+<div class="scroller" id="scroller">
 
 <section class="page cover" id="top">
   <span class="run run-left">atcomi studio</span>
@@ -61,49 +56,7 @@
     </p>
   </div>
   <svg class="held" viewBox="-110 -175 620 820" role="img" aria-label="An iPhone showing Calomi">
-    <g class="cast" filter="url(#cast-blur)">
-      <use href="#phone-shape" transform="translate(1.44 1.50)"/>
-      <use href="#phone-shape" transform="translate(2.88 2.99)"/>
-      <use href="#phone-shape" transform="translate(4.32 4.49)"/>
-      <use href="#phone-shape" transform="translate(5.76 5.98)"/>
-      <use href="#phone-shape" transform="translate(7.20 7.48)"/>
-      <use href="#phone-shape" transform="translate(8.64 8.98)"/>
-      <use href="#phone-shape" transform="translate(10.08 10.47)"/>
-      <use href="#phone-shape" transform="translate(11.52 11.97)"/>
-      <use href="#phone-shape" transform="translate(12.96 13.46)"/>
-      <use href="#phone-shape" transform="translate(14.40 14.96)"/>
-      <use href="#phone-shape" transform="translate(15.84 16.46)"/>
-      <use href="#phone-shape" transform="translate(17.28 17.95)"/>
-      <use href="#phone-shape" transform="translate(18.72 19.45)"/>
-      <use href="#phone-shape" transform="translate(20.16 20.94)"/>
-      <use href="#phone-shape" transform="translate(21.60 22.44)"/>
-      <use href="#phone-shape" transform="translate(23.04 23.94)"/>
-      <use href="#phone-shape" transform="translate(24.48 25.43)"/>
-      <use href="#phone-shape" transform="translate(25.92 26.93)"/>
-      <use href="#phone-shape" transform="translate(27.36 28.42)"/>
-      <use href="#phone-shape" transform="translate(28.80 29.92)"/>
-      <use href="#phone-shape" transform="translate(30.24 31.42)"/>
-      <use href="#phone-shape" transform="translate(31.68 32.91)"/>
-      <use href="#phone-shape" transform="translate(33.12 34.41)"/>
-      <use href="#phone-shape" transform="translate(34.56 35.90)"/>
-      <use href="#phone-shape" transform="translate(36.00 37.40)"/>
-      <use href="#phone-shape" transform="translate(37.44 38.90)"/>
-      <use href="#phone-shape" transform="translate(38.88 40.39)"/>
-      <use href="#phone-shape" transform="translate(40.32 41.89)"/>
-      <use href="#phone-shape" transform="translate(41.76 43.38)"/>
-      <use href="#phone-shape" transform="translate(43.20 44.88)"/>
-      <use href="#phone-shape" transform="translate(44.64 46.38)"/>
-      <use href="#phone-shape" transform="translate(46.08 47.87)"/>
-      <use href="#phone-shape" transform="translate(47.52 49.37)"/>
-      <use href="#phone-shape" transform="translate(48.96 50.86)"/>
-      <use href="#phone-shape" transform="translate(50.40 52.36)"/>
-      <use href="#phone-shape" transform="translate(51.84 53.86)"/>
-      <use href="#phone-shape" transform="translate(53.28 55.35)"/>
-      <use href="#phone-shape" transform="translate(54.72 56.85)"/>
-      <use href="#phone-shape" transform="translate(56.16 58.34)"/>
-      <use href="#phone-shape" transform="translate(57.60 59.84)"/>
-    </g>
-    <use class="contact" href="#phone-shape" transform="translate(2 3)" filter="url(#contact-blur)"/>
+    <image class="shadow" href="assets/phone-shadow.png?v=1" x="-110" y="-175" width="620" height="820"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
     <image href="assets/calomi-screen.jpg?v=3" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
@@ -125,49 +78,7 @@
     </p>
   </div>
   <svg class="held" viewBox="-110 -175 620 820" role="img" aria-label="An iPhone showing Tackpic">
-    <g class="cast" filter="url(#cast-blur)">
-      <use href="#phone-shape" transform="translate(1.44 1.50)"/>
-      <use href="#phone-shape" transform="translate(2.88 2.99)"/>
-      <use href="#phone-shape" transform="translate(4.32 4.49)"/>
-      <use href="#phone-shape" transform="translate(5.76 5.98)"/>
-      <use href="#phone-shape" transform="translate(7.20 7.48)"/>
-      <use href="#phone-shape" transform="translate(8.64 8.98)"/>
-      <use href="#phone-shape" transform="translate(10.08 10.47)"/>
-      <use href="#phone-shape" transform="translate(11.52 11.97)"/>
-      <use href="#phone-shape" transform="translate(12.96 13.46)"/>
-      <use href="#phone-shape" transform="translate(14.40 14.96)"/>
-      <use href="#phone-shape" transform="translate(15.84 16.46)"/>
-      <use href="#phone-shape" transform="translate(17.28 17.95)"/>
-      <use href="#phone-shape" transform="translate(18.72 19.45)"/>
-      <use href="#phone-shape" transform="translate(20.16 20.94)"/>
-      <use href="#phone-shape" transform="translate(21.60 22.44)"/>
-      <use href="#phone-shape" transform="translate(23.04 23.94)"/>
-      <use href="#phone-shape" transform="translate(24.48 25.43)"/>
-      <use href="#phone-shape" transform="translate(25.92 26.93)"/>
-      <use href="#phone-shape" transform="translate(27.36 28.42)"/>
-      <use href="#phone-shape" transform="translate(28.80 29.92)"/>
-      <use href="#phone-shape" transform="translate(30.24 31.42)"/>
-      <use href="#phone-shape" transform="translate(31.68 32.91)"/>
-      <use href="#phone-shape" transform="translate(33.12 34.41)"/>
-      <use href="#phone-shape" transform="translate(34.56 35.90)"/>
-      <use href="#phone-shape" transform="translate(36.00 37.40)"/>
-      <use href="#phone-shape" transform="translate(37.44 38.90)"/>
-      <use href="#phone-shape" transform="translate(38.88 40.39)"/>
-      <use href="#phone-shape" transform="translate(40.32 41.89)"/>
-      <use href="#phone-shape" transform="translate(41.76 43.38)"/>
-      <use href="#phone-shape" transform="translate(43.20 44.88)"/>
-      <use href="#phone-shape" transform="translate(44.64 46.38)"/>
-      <use href="#phone-shape" transform="translate(46.08 47.87)"/>
-      <use href="#phone-shape" transform="translate(47.52 49.37)"/>
-      <use href="#phone-shape" transform="translate(48.96 50.86)"/>
-      <use href="#phone-shape" transform="translate(50.40 52.36)"/>
-      <use href="#phone-shape" transform="translate(51.84 53.86)"/>
-      <use href="#phone-shape" transform="translate(53.28 55.35)"/>
-      <use href="#phone-shape" transform="translate(54.72 56.85)"/>
-      <use href="#phone-shape" transform="translate(56.16 58.34)"/>
-      <use href="#phone-shape" transform="translate(57.60 59.84)"/>
-    </g>
-    <use class="contact" href="#phone-shape" transform="translate(2 3)" filter="url(#contact-blur)"/>
+    <image class="shadow" href="assets/phone-shadow.png?v=1" x="-110" y="-175" width="620" height="820"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
     <image href="assets/tackpic-screen.jpg?v=3" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
@@ -182,57 +93,31 @@
   <p class="foot"><span>atcomi</span><a href="mailto:hello@atcomi.com">hello@atcomi.com</a></p>
 </section>
 
-<script>
-// A long shadow down and to the right, as if lit from the upper left.
-(function () {
-  function place() {
-    var h = 8; // fixed light: the morning angle, long to the lower right
-    var vx, vy, alpha;
-    if (h >= 6 && h <= 18) {
-      var a = Math.PI * (h - 6) / 12;          // 0 at sunrise, pi at sunset
-      var len = 90 + 90 * (1 - Math.sin(a));   // short at noon, long at dawn and dusk
-      var dx = Math.cos(a), dy = 1;
-      var n = Math.hypot(dx, dy);
-      vx = dx / n * len; vy = dy / n * len;
-      alpha = 0.03;
-    } else {
-      vx = 0; vy = 40; alpha = 0.014;
-    }
-    var K = 120; // one copy per ~1.5 units of length, so no bands show
-    document.querySelectorAll('.cast').forEach(function (g) {
-      var uses = g.querySelectorAll('use');
-      while (uses.length < K) { g.appendChild(uses[0].cloneNode()); uses = g.querySelectorAll('use'); }
-      var k = uses.length, scale = 40 / k;
-      uses.forEach(function (u, i) {
-        var f = (i + 1) / k;
-        u.setAttribute('transform', 'translate(' + (vx * f).toFixed(2) + ' ' + (vy * f).toFixed(2) + ')');
-        u.style.opacity = (alpha * scale * Math.pow(1 - f + 1 / k, 1.5)).toFixed(5); // near copies dark, far ones nearly clear
-      });
-    });
-  }
-  place();
-})();
+</div>
 
+<script>
 // The arrows glide to the next page instead of jumping: 1.4 s, easing in and out.
 // Snapping is paused during the glide, or it would fight every step.
 (function () {
-  var root = document.documentElement;
+  var root = document.getElementById('scroller');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = matchMedia('(hover: none)').matches; // iPhone: let Safari scroll natively
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   document.querySelectorAll('a.next').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var target = document.querySelector(a.getAttribute('href'));
       if (!target || reduce) return;
       e.preventDefault();
-      var from = scrollY;
-      var to = Math.min(target.getBoundingClientRect().top + scrollY, root.scrollHeight - innerHeight);
+      if (touch) { target.scrollIntoView({ behavior: 'smooth' }); return; }
+      var from = root.scrollTop;
+      var to = Math.min(target.offsetTop, root.scrollHeight - root.clientHeight);
       var dur = 1400, start = null;
       root.style.scrollSnapType = 'none';
       root.style.scrollBehavior = 'auto';
       function step(now) {
         if (start === null) start = now;
         var t = Math.min((now - start) / dur, 1);
-        scrollTo(0, from + (to - from) * ease(t));
+        root.scrollTop = from + (to - from) * ease(t);
         if (t < 1) requestAnimationFrame(step);
         else { root.style.scrollSnapType = ''; root.style.scrollBehavior = ''; }
       }
@@ -244,7 +129,9 @@
 // Parallax: as a page moves past, its phone drifts slower than its words,
 // and the title sinks and fades while the cover scrolls away.
 (function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Off on touch screens: Safari scrolls on its own thread, and moving layers
+  // from scroll events there lags a frame behind and shakes.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
   var cover = document.querySelector('.cover-title');
   var works = [].map.call(document.querySelectorAll('.work'), function (el) {
     return { el: el, phone: el.querySelector('.held'), text: el.querySelector('.caption') };
@@ -253,7 +140,7 @@
   function frame() {
     ticking = false;
     var h = innerHeight;
-    var y = scrollY;
+    var y = scroller.scrollTop;
     if (y < h) {
       cover.style.transform = 'translate3d(0,' + (y * 0.45) + 'px,0)';
       cover.style.opacity = String(1 - y / h * 1.2);
@@ -266,7 +153,8 @@
       w.text.style.opacity = String(1 - Math.abs(t) * 1.1);
     });
   }
-  addEventListener('scroll', function () {
+  var scroller = document.getElementById('scroller');
+  scroller.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
   }, { passive: true });
   addEventListener('resize', frame);
