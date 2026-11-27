@@ -320,6 +320,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 760px) {
   .top { padding: 1.2rem 1rem; }
   .run { display: none; }
+  .motto { font-size: 11px; margin-top: 0.55rem; }
   .next { bottom: 0.9rem; }
   .work {
     grid-template-columns: 1fr;
