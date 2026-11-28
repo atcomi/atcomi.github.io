@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="assets/phone-shadow.png?v=1">
 <link rel="preload" as="image" href="assets/calomi-poster.jpg?v=7">
 <link rel="preload" as="image" href="assets/tackpic-poster.jpg?v=7">
-<link rel="stylesheet" href="home.css?v=30">
+<link rel="stylesheet" href="home.css?v=31">
 </head>
 <body>
 
@@ -25,8 +25,10 @@
   </defs>
 </svg>
 
+<a class="face" href="#top" aria-hidden="true" tabindex="-1"><img src="assets/atcomi-mark.png?v=1" alt=""></a>
+
 <header class="top">
-  <a class="mark" href="#top">atcomi</a>
+  <a class="mark" href="#top"><span class="face-slot" aria-hidden="true"></span>atcomi</a>
   <a href="mailto:hello@atcomi.com">Contact</a>
 </header>
 
@@ -197,6 +199,20 @@
       });
     }, { root: document.getElementById('scroller'), threshold: [0, 0.02, 0.6] }).observe(page);
   });
+})();
+
+// The face sits over the slot in the header, outside the header's inversion.
+(function () {
+  var slot = document.querySelector('.face-slot'), face = document.querySelector('.face');
+  function place() {
+    var r = slot.getBoundingClientRect();
+    face.style.transform = 'translate(' + r.left + 'px,' + r.top + 'px)';
+    face.style.width = r.width + 'px'; face.style.height = r.height + 'px';
+    face.style.visibility = 'visible';
+  }
+  place();
+  addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
 })();
 
 // Back/forward cache: re-read the scroll position for the CSS animations.
