@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="assets/tackpic-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/phone-shadow.png?v=1">
 <link rel="preload" as="image" href="assets/calomi-poster.jpg?v=8">
-<link rel="preload" as="image" href="assets/tackpic-poster.jpg?v=8">
+<link rel="preload" as="image" href="assets/tackpic-poster.jpg?v=9">
 <link rel="stylesheet" href="home.css?v=30">
 </head>
 <body>
@@ -92,7 +92,7 @@
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
     <image class="still" href="assets/tackpic-screen.jpg?v=4" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
-  <video class="launch" src="assets/tackpic-launch.mp4?v=8" poster="assets/tackpic-poster.jpg?v=8" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="launch" src="assets/tackpic-launch.mp4?v=9" poster="assets/tackpic-poster.jpg?v=9" muted playsinline preload="auto" aria-hidden="true"></video>
   </div>
   <a class="next" href="#all" aria-label="Next page">↓</a>
 </article>
@@ -176,26 +176,47 @@
   frame();
 })();
 
-// Each app opens as the page arrives: its own loading screen, then home.
-// Played once on arrival and left on home; rewound once the page is gone, so
-// coming back opens it again. With reduced motion the still home stays.
+// Each app opens as the page arrives on the way down: its own loading
+// screen, then home. Coming back up, the page is already on home. So the
+// loading plays on every descent from the top and never on the way back.
+// With reduced motion the still home stays.
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var html = document.documentElement;
+  var scroller = document.getElementById('scroller');
   html.classList.add('launching');
+  var last = scroller.scrollTop, down = true;
+  scroller.addEventListener('scroll', function () {
+    var y = scroller.scrollTop;
+    if (y !== last) down = y > last;
+    last = y;
+  }, { passive: true });
+  function toHome(v) {
+    v.pause();
+    if (v.readyState >= 1) v.currentTime = v.duration;
+    else v.addEventListener('loadedmetadata', function () { v.currentTime = v.duration; }, { once: true });
+  }
   document.querySelectorAll('.work').forEach(function (page) {
     var v = page.querySelector('video.launch');
+    var shown = false, armed = false;
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.intersectionRatio >= 0.6) {
-          if (v.paused && !v.ended) { var p = v.play(); if (p) p.catch(function () { html.classList.remove('launching'); }); }
-        } else if (e.intersectionRatio < 0.02) {
-          // a page resting against the edge still counts as touching, so
-          // rewind on a sliver rather than waiting for zero
-          v.pause(); v.currentTime = 0;
+        // a page resting against the edge still counts as touching, so
+        // treat a sliver as gone rather than waiting for zero
+        var visible = e.intersectionRatio > 0.02;
+        if (visible && !shown) {
+          shown = true;
+          if (down) { v.pause(); v.currentTime = 0; armed = true; }
+          else { toHome(v); armed = false; }
+        } else if (!visible && shown) {
+          shown = false; armed = false; v.pause();
+        }
+        if (armed && e.intersectionRatio >= 0.6) {
+          armed = false;
+          var p = v.play(); if (p) p.catch(function () { html.classList.remove('launching'); });
         }
       });
-    }, { root: document.getElementById('scroller'), threshold: [0, 0.02, 0.6] }).observe(page);
+    }, { root: scroller, threshold: [0, 0.02, 0.6] }).observe(page);
   });
 })();
 
