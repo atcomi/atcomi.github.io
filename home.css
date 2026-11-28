@@ -212,15 +212,15 @@ a { color: inherit; text-decoration: none; }
 .held > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
 /* The app opening, laid exactly over the drawn screen (viewBox -110 -175
- * 620 x 820, screen 116,46 168 x 378, corners 25). Shown only while the
+ * 620 x 820, screen 113,46 174 x 378 as on an iPhone 17 Pro, corners 25). Shown only while the
  * script runs it; otherwise the still underneath is what you see. */
 .held > .launch {
   position: absolute;
-  left: 36.452%;
+  left: 35.968%;
   top: 26.951%;
-  width: 27.097%;
+  width: 28.065%;
   height: 46.098%;
-  border-radius: 14.881% / 6.614%;
+  border-radius: 14.368% / 6.614%;
   object-fit: cover;
   object-position: 50% 0;
   display: none;
