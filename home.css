@@ -86,24 +86,19 @@ a { color: inherit; text-decoration: none; }
 
 .top a { pointer-events: auto; }
 .mark { font-weight: 600; text-transform: none; letter-spacing: -0.01em; font-size: 17px; } /* atcomi, as the legal name is written */
-/* Room for the atcomi face before the name. The face itself (.face) lives
- * outside the header: the header inverts against the page, and the face is
- * meant to stay as drawn, white with its black line. */
-.face-slot {
+/* the atcomi face before the name, drawn in the text's own colour so the
+ * header's inversion treats it exactly like the letters */
+.mark::before {
+  content: "";
   display: inline-block;
   width: 1.25em;
   height: 1.25em;
   margin-right: 0.4em;
   vertical-align: -0.34em; /* its middle on the middle of the lowercase letters */
+  background: currentColor;
+  -webkit-mask: url(assets/atcomi-ink.png?v=1) center / contain no-repeat;
+          mask: url(assets/atcomi-ink.png?v=1) center / contain no-repeat;
 }
-.face {
-  position: fixed;
-  z-index: 11;
-  top: 0; left: 0;
-  width: 21.25px; height: 21.25px;
-  visibility: hidden; /* until the script has placed it over the slot */
-}
-.face img { display: block; width: 100%; height: 100%; }
 .top a:not(.mark) { opacity: 0.6; }
 .top a:hover { opacity: 1; }
 
