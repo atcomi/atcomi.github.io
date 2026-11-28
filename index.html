@@ -10,7 +10,9 @@
 <link rel="preload" as="image" href="assets/calomi-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/tackpic-screen.jpg?v=4">
 <link rel="preload" as="image" href="assets/phone-shadow.png?v=1">
-<link rel="stylesheet" href="home.css?v=26">
+<link rel="preload" as="image" href="assets/calomi-poster.jpg?v=3">
+<link rel="preload" as="image" href="assets/tackpic-poster.jpg?v=3">
+<link rel="stylesheet" href="home.css?v=28">
 </head>
 <body>
 
@@ -58,11 +60,14 @@
       <a href="calomi/privacy/ja/">プライバシーポリシー</a>
     </p>
   </div>
-  <svg class="held" viewBox="-110 -175 620 820" role="img" aria-label="An iPhone showing Calomi">
+  <div class="held" role="img" aria-label="An iPhone showing Calomi">
+  <svg viewBox="-110 -175 620 820" aria-hidden="true">
     <image class="shadow" href="assets/phone-shadow.png?v=1" x="-110" y="-175" width="620" height="820"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
-    <image href="assets/calomi-screen.jpg?v=4" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+    <image class="still" href="assets/calomi-screen.jpg?v=4" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
+  <video class="launch" src="assets/calomi-launch.mp4?v=3" poster="assets/calomi-poster.jpg?v=3" muted playsinline preload="auto" aria-hidden="true"></video>
+  </div>
   <a class="next" href="#tackpic" aria-label="Next page">↓</a>
 </article>
 
@@ -80,11 +85,14 @@
       <a href="tackpic/terms/">Terms</a>
     </p>
   </div>
-  <svg class="held" viewBox="-110 -175 620 820" role="img" aria-label="An iPhone showing Tackpic">
+  <div class="held" role="img" aria-label="An iPhone showing Tackpic">
+  <svg viewBox="-110 -175 620 820" aria-hidden="true">
     <image class="shadow" href="assets/phone-shadow.png?v=1" x="-110" y="-175" width="620" height="820"/>
     <rect class="phone" x="110" y="40" width="180" height="390" rx="30"/>
-    <image href="assets/tackpic-screen.jpg?v=4" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
+    <image class="still" href="assets/tackpic-screen.jpg?v=4" x="116" y="46" width="168" height="378" preserveAspectRatio="xMidYMin slice" clip-path="url(#screen-clip)"/>
   </svg>
+  <video class="launch" src="assets/tackpic-launch.mp4?v=3" poster="assets/tackpic-poster.jpg?v=3" muted playsinline preload="auto" aria-hidden="true"></video>
+  </div>
   <a class="next" href="#all" aria-label="Next page">↓</a>
 </article>
 
@@ -165,6 +173,29 @@
   addEventListener('resize', frame);
   addEventListener('pageshow', frame); // back button: Safari restores the old page as it was
   frame();
+})();
+
+// Each app opens as the page arrives: its own loading screen, then home.
+// Played once on arrival and left on home; rewound once the page is gone, so
+// coming back opens it again. With reduced motion the still home stays.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var html = document.documentElement;
+  html.classList.add('launching');
+  document.querySelectorAll('.work').forEach(function (page) {
+    var v = page.querySelector('video.launch');
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.intersectionRatio >= 0.6) {
+          if (v.paused && !v.ended) { var p = v.play(); if (p) p.catch(function () { html.classList.remove('launching'); }); }
+        } else if (e.intersectionRatio < 0.02) {
+          // a page resting against the edge still counts as touching, so
+          // rewind on a sliver rather than waiting for zero
+          v.pause(); v.currentTime = 0;
+        }
+      });
+    }, { root: document.getElementById('scroller'), threshold: [0, 0.02, 0.6] }).observe(page);
+  });
 })();
 
 // Back/forward cache: re-read the scroll position for the CSS animations.
